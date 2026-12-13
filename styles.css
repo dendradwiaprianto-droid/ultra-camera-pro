@@ -1,0 +1,77 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--yellow:#ffd60a;--glass:rgba(28,28,30,.66);--line:rgba(255,255,255,.16)}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.camera-app{position:relative;width:100vw;height:100dvh;overflow:hidden;background:#000;isolation:isolate}
+#preview{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#050505;z-index:-3}
+.vignette{position:absolute;inset:0;pointer-events:none;z-index:-2;background:linear-gradient(180deg,rgba(0,0,0,.5),transparent 23%,transparent 65%,rgba(0,0,0,.72))}
+.glass{background:var(--glass);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 35px rgba(0,0,0,.2);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%)}
+.topbar{position:absolute;top:max(14px,env(safe-area-inset-top));left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.format-pill{border-radius:30px;padding:10px 14px;font-size:12px;letter-spacing:.3px}
+.format-pill b{font-weight:700;margin-left:3px}
+.top-actions{display:flex;gap:2px;padding:4px;border-radius:30px}
+.icon-btn{width:37px;height:34px;font-size:19px;border-radius:22px}
+.icon-btn:active,.selected,.active{color:var(--yellow)!important}
+.quick-panel{position:absolute;top:70px;left:14px;right:14px;border-radius:26px;padding:14px;z-index:8;animation:drop .22s ease-out}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.setting-row:last-child{border:0}
+.setting-row label{font-size:10px;letter-spacing:1px;color:#ddd;min-width:86px}
+.segments{display:flex;gap:3px;padding:3px;background:rgba(0,0,0,.28);border-radius:18px}
+.segments button{font-size:11px;padding:7px 9px;border-radius:15px;color:#ddd}
+.segments button.selected{background:rgba(255,255,255,.1);font-weight:650}
+.grid-overlay{position:absolute;inset:13% 0 24%;pointer-events:none;opacity:.48;display:grid;grid-template-columns:1fr 1fr 1fr;z-index:-1}
+.grid-overlay:before,.grid-overlay:after{content:"";position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.3);left:33.333%;box-shadow:calc(33.333vw) 0 rgba(255,255,255,.3)}
+.grid-overlay i{display:none}
+.grid-overlay:after{display:none}
+.grid-overlay{background:linear-gradient(90deg,transparent 33.2%,rgba(255,255,255,.28) 33.33%,transparent 33.5%,transparent 66.5%,rgba(255,255,255,.28) 66.67%,transparent 66.8%),linear-gradient(0deg,transparent 33.2%,rgba(255,255,255,.28) 33.33%,transparent 33.5%,transparent 66.5%,rgba(255,255,255,.28) 66.67%,transparent 66.8%)}
+.level{position:absolute;left:50%;top:48%;width:76px;height:1px;transform:translateX(-50%);background:rgba(255,255,255,.5);opacity:.8;pointer-events:none}
+.level:before,.level:after{content:"";position:absolute;width:8px;height:1px;background:inherit;top:0}.level:before{left:-12px}.level:after{right:-12px}
+.level.levelled{background:var(--yellow);box-shadow:0 0 7px var(--yellow)}
+.focus-box{position:absolute;left:50%;top:43%;width:68px;height:68px;border:1.5px solid var(--yellow);transform:translate(-50%,-50%);z-index:4;animation:focus .2s}
+.focus-box .sun{position:absolute;right:-27px;top:22px;color:var(--yellow);font-size:17px}
+.focus-box input{position:absolute;right:-45px;top:32px;width:42px;transform:rotate(-90deg);accent-color:var(--yellow)}
+.zoom-area{position:absolute;left:0;right:0;bottom:215px;display:flex;align-items:center;justify-content:center;z-index:4}
+.zoom-pill{display:flex;gap:4px;padding:5px;border-radius:30px}
+.zoom-pill button{min-width:42px;height:36px;border-radius:24px;font-size:13px}
+.zoom-pill button.active{background:rgba(255,255,255,.12);font-weight:700}
+.macro{position:absolute;left:18px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--yellow);font-size:20px}
+.zoom-dial{width:min(88vw,430px);padding:14px 18px;border-radius:28px;text-align:center}
+.dial-labels{display:flex;justify-content:space-between;font-size:10px;color:#ddd;margin-bottom:8px}
+.zoom-dial input{width:100%;accent-color:var(--yellow)}
+.zoom-dial small{display:block;color:var(--yellow);font-weight:700}
+.bottom-deck{position:absolute;left:0;right:0;bottom:0;padding:0 18px max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;z-index:6}
+.shutter-row{height:91px;width:100%;display:flex;align-items:center;justify-content:center;gap:clamp(26px,10vw,58px)}
+.gallery,.flip,.aperture{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:22px}
+.gallery{font-size:23px;overflow:hidden}
+.gallery img{width:100%;height:100%;object-fit:cover}
+.flip{font-size:28px}
+.aperture{font-family:Georgia,serif;font-style:italic}
+.shutter{width:76px;height:76px;border:3px solid white;border-radius:50%;display:grid;place-items:center;padding:4px;flex-shrink:0}
+.shutter span{display:block;width:100%;height:100%;border-radius:50%;background:#fff;transition:all .18s}
+.shutter.recording span{background:#ff3b30;border-radius:13px;transform:scale(.55)}
+.mode-pill{display:flex;gap:2px;border-radius:30px;padding:4px;margin-top:2px}
+.mode-pill button{font-size:11px;font-weight:700;letter-spacing:.5px;padding:10px 15px;border-radius:24px;color:#eee}
+.mode-pill button.active{background:rgba(255,255,255,.13);color:var(--yellow)}
+.drawer-handle{width:56px;height:19px;display:grid;place-items:center}
+.drawer-handle span{width:34px;height:4px;border-radius:4px;background:rgba(255,255,255,.48)}
+.control-drawer{position:absolute;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));border-radius:34px;padding:18px 16px 14px;z-index:10;animation:rise .25s ease-out}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:1.5px;color:#ddd;margin:0 3px 14px}
+.drawer-head button{font-size:25px;color:#aaa}
+.control-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px 8px}
+.control-grid button{display:flex;align-items:center;flex-direction:column;gap:7px}
+.control-grid b{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);font-size:24px;font-weight:400}
+.control-grid small{font-size:9px;letter-spacing:.7px;color:#ddd}
+.drawer-note{text-align:center;color:#aaa;font-size:10px;margin:16px 0 0}
+.style-badge{background:var(--yellow);color:#111;font-size:10px;font-weight:800;letter-spacing:1px;padding:7px 14px;border-radius:20px;margin-bottom:3px}
+.style-dots{font-size:10px;letter-spacing:5px;color:var(--yellow);margin-bottom:1px}
+.style-editor{width:100%;display:flex;align-items:center;gap:12px;padding:12px;border-radius:25px;margin-top:5px}
+.style-editor label{font-size:9px;letter-spacing:.7px;flex:1;color:#ddd}
+.style-editor input{display:block;width:100%;accent-color:var(--yellow);margin-top:8px}
+.style-editor button{font-size:22px}
+.toast{position:absolute;top:19%;left:50%;transform:translate(-50%,-10px);background:rgba(20,20,20,.85);padding:10px 15px;border-radius:20px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:20;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.hidden{display:none!important}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes focus{from{opacity:.2;transform:translate(-50%,-50%) scale(1.15)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@media(min-width:700px){.camera-app{max-width:480px;margin:auto;border-left:1px solid #222;border-right:1px solid #222}.zoom-area{bottom:220px}}
