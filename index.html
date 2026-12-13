@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Ultra Camera Pro — Liquid Glass mobile camera">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>Ultra Camera Pro</title>
+</head>
+<body>
+  <main class="camera-app">
+    <video id="preview" autoplay playsinline muted></video>
+    <canvas id="captureCanvas" hidden></canvas>
+    <div class="vignette"></div>
+    <div class="grid-overlay" id="gridOverlay"><i></i><i></i></div>
+    <div class="level" id="level"><span></span></div>
+
+    <header class="topbar">
+      <button class="glass format-pill" id="formatBtn">JPEG <b>24</b></button>
+      <div class="top-actions glass">
+        <button class="icon-btn" id="nightQuick" aria-label="Night mode">☾</button>
+        <button class="icon-btn" id="flashQuick" aria-label="Flash">ϟ</button>
+        <button class="icon-btn" id="liveQuick" aria-label="Live photo">◎</button>
+        <button class="icon-btn" id="drawerTop" aria-label="More controls">⠿</button>
+      </div>
+    </header>
+
+    <section class="quick-panel glass hidden" id="quickPanel">
+      <div class="setting-row"><label>NIGHT MODE</label><div class="segments" data-setting="night"><button class="selected">Auto</button><button>Max</button><button>Off</button></div></div>
+      <div class="setting-row"><label>FLASH</label><div class="segments" data-setting="flash"><button class="selected">Auto</button><button>On</button><button>Off</button></div></div>
+      <div class="setting-row"><label>LIVE</label><div class="segments" data-setting="live"><button class="selected">Auto</button><button>On</button><button>Off</button></div></div>
+      <div class="setting-row"><label>ASPECT</label><div class="segments" data-setting="aspect"><button class="selected">4:3</button><button>16:9</button><button>1:1</button></div></div>
+    </section>
+
+    <div class="focus-box hidden" id="focusBox"><span class="sun">☼</span><input id="exposure" type="range" min="-2" max="2" step=".1" value="0"></div>
+    <div class="zoom-area">
+      <div class="macro glass" id="macro">✿</div>
+      <div class="zoom-pill glass" id="zoomPill">
+        <button data-zoom="0.5">.5</button><button class="active" data-zoom="1">1x</button><button data-zoom="2">2</button><button data-zoom="5">5</button>
+      </div>
+      <div class="zoom-dial glass hidden" id="zoomDial">
+        <div class="dial-labels"><span>13mm</span><span>24mm</span><span>35mm</span><span>48mm</span></div>
+        <input id="zoomRange" type="range" min=".5" max="10" step=".1" value="1">
+        <small id="zoomValue">1.0x</small>
+      </div>
+    </div>
+
+    <section class="bottom-deck">
+      <div class="style-badge hidden" id="styleBadge">STANDARD</div>
+      <div class="style-dots hidden" id="styleDots">● ○ ○ ○</div>
+      <div class="shutter-row">
+        <button class="gallery glass" id="galleryBtn" aria-label="Open last capture"><span id="galleryGlyph">▧</span></button>
+        <button class="aperture glass hidden" id="apertureBtn">f</button>
+        <button class="shutter" id="shutter"><span></span></button>
+        <button class="flip glass" id="flipBtn" aria-label="Switch camera">⟳</button>
+      </div>
+      <div class="mode-pill glass" id="modePill">
+        <button data-mode="VIDEO">VIDEO</button><button class="active" data-mode="PHOTO">PHOTO</button><button data-mode="PORTRAIT">PORTRAIT</button>
+      </div>
+      <div class="style-editor glass hidden" id="styleEditor">
+        <button id="styleClose">×</button>
+        <label>TONE <input id="tone" type="range" min="-50" max="50" value="0"></label>
+        <label>WARMTH <input id="warmth" type="range" min="-50" max="50" value="0"></label>
+        <button id="styleReset">↻</button>
+      </div>
+      <button class="drawer-handle" id="drawerHandle"><span></span></button>
+    </section>
+
+    <section class="control-drawer glass hidden" id="controlDrawer">
+      <div class="drawer-head"><span>CAMERA CONTROLS</span><button id="drawerClose">×</button></div>
+      <div class="control-grid">
+        <button data-control="flash"><b>ϟ</b><small>FLASH</small></button>
+        <button data-control="live"><b>◎</b><small>LIVE</small></button>
+        <button data-control="timer"><b>◷</b><small>TIMER</small></button>
+        <button data-control="exposure"><b>±</b><small>EXPOSURE</small></button>
+        <button data-control="styles"><b>◇</b><small>STYLES</small></button>
+        <button data-control="filter"><b>◉</b><small>FILTER</small></button>
+        <button data-control="aspect"><b>▣</b><small>ASPECT</small></button>
+        <button data-control="night"><b>☾</b><small>NIGHT MODE</small></button>
+        <button data-control="grid"><b>▦</b><small>GRID</small></button>
+      </div>
+      <p class="drawer-note" id="drawerNote">Tap a control to change its setting.</p>
+    </section>
+    <div class="toast" id="toast"></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
